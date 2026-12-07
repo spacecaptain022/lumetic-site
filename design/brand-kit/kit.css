@@ -1,0 +1,102 @@
+/*
+ * Lumetic brand kit: shared tokens and primitives for every artboard.
+ * Mirrors src/app/globals.css so social and site read as one system.
+ */
+@font-face { font-family: Inter; src: url(assets/fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: Instrument; src: url(assets/fonts/instrument.woff2) format("woff2"); font-weight: 400 700; }
+
+:root {
+  --paper: #f5f4f0;
+  --ink: #0a0a0a;
+  --card: #eae8e3;
+  --mauve: #d595af;
+  --line: rgb(10 10 10 / 0.12);
+  --line-dark: rgb(245 244 240 / 0.14);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Artboard scale: every post is designed on a 1080 grid, u = 1px there. */
+  --pad: 64px;
+  --radius: 28px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; }
+body {
+  width: var(--w); height: var(--h);
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--paper); color: var(--ink);
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+  font-feature-settings: "ss01", "cv11";
+}
+body.ink { background: var(--ink); color: var(--paper); }
+body.card { background: var(--card); }
+img { display: block; }
+
+/* The artboard: a full-bleed surface with an optional rounded inner frame, like the site's hero and CTA. */
+.board { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.inset { padding: 14px; }
+.frame { position: relative; width: 100%; height: 100%; border-radius: var(--radius); overflow: hidden; }
+
+/* ---------- type ---------- */
+.display { font-weight: 700; letter-spacing: -0.045em; line-height: 0.88; }
+.headline { font-weight: 650; letter-spacing: -0.035em; line-height: 0.96; }
+.title { font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; }
+.body { font-weight: 450; letter-spacing: -0.01em; line-height: 1.38; }
+.label {
+  font-family: Instrument, system-ui, sans-serif; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.03em; line-height: 1;
+}
+.mono { white-space: pre; }
+.soft { opacity: 0.62; }
+.faint { opacity: 0.38; }
+
+/* ---------- system bar: the same three slots at the top of every post ---------- */
+.bar {
+  position: absolute; left: var(--pad); right: var(--pad); top: 56px; z-index: 5;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  font-size: 20px;
+}
+.bar > :last-child { justify-self: end; }
+.wordmark { height: 34px; width: auto; }
+.on-paper .wordmark, .wordmark.dark { filter: brightness(0); }
+
+.foot {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: 54px; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; font-size: 20px;
+}
+
+/* ---------- small parts ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 18px; border-radius: 14px; font-size: 20px;
+  background: rgb(10 10 10 / 0.55); color: var(--paper); backdrop-filter: blur(18px);
+}
+.pill.paper { background: var(--paper); color: var(--ink); }
+.pill.line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.chip {
+  width: 44px; height: 44px; border-radius: 11px; display: inline-grid; place-items: center;
+  background: var(--ink); color: var(--paper); flex: none;
+}
+.chip.paper { background: var(--paper); color: var(--ink); }
+.chip.mauve { background: var(--mauve); color: var(--ink); }
+.chip svg { width: 16px; height: 16px; }
+.tag {
+  display: inline-flex; align-items: center; padding: 11px 16px; border-radius: 999px; font-size: 18px;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.ink .tag { box-shadow: inset 0 0 0 1.5px var(--line-dark); }
+.rule { height: 1.5px; background: var(--line); }
+.ink .rule { background: var(--line-dark); }
+.dot { width: 12px; height: 12px; border-radius: 3px; background: var(--mauve); display: inline-block; }
+
+/* Carousel progress: one square per slide, the current one filled. */
+.pager { display: inline-flex; gap: 8px; }
+.pager i { width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px currentColor; opacity: 0.4; }
+.pager i.on { background: currentColor; opacity: 1; }
+
+/* Pixel art (glyphs, digits, mark) is drawn by kit.js as crisp SVG. */
+.px { display: inline-block; }
+.px svg { display: block; height: 100%; width: auto; }
+.mosaic { position: absolute; inset: 0; }
+.mosaic canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.scrim-b { position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 10 10 / 0.86), rgb(10 10 10 / 0.3) 45%, rgb(10 10 10 / 0) 70%); }
+.scrim-t { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(10 10 10 / 0.55), rgb(10 10 10 / 0) 26%); }

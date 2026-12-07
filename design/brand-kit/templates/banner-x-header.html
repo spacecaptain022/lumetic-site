@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="artboard" content="1500x500" />
+<meta name="export" content="banners/x-header-1500x500" />
+<link rel="stylesheet" href="../kit.css" />
+<style>
+  body { --w: 1500px; --h: 500px; }
+  /* X puts the avatar over the bottom-left, so the type sits right of it. */
+  .img { position: absolute; inset: 0; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(to right, rgb(10 10 10 / 0.15) 0%, rgb(10 10 10 / 0.25) 45%, rgb(10 10 10 / 0.88) 70%); }
+  .txt { position: absolute; right: 70px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .txt h1 { font-size: 92px; }
+  .txt .meta { display: flex; justify-content: space-between; font-size: 17px; }
+</style>
+</head>
+<body class="ink">
+  <div class="img mosaic" data-src="../assets/img/hero.jpg" data-bands="10,18,34,64,0" data-weights="1,1,1,1,1.6" data-pos="0.5 0.45"></div>
+  <div class="shade"></div>
+  <div class="txt">
+    <span class="label mono soft">(   BRANDING STUDIO   )</span>
+    <h1 class="display">Clarity.<br />Over. Noise.</h1>
+    <div class="meta label"><span class="soft">USA / Hong Kong</span><span>lumetic.io</span></div>
+  </div>
+  <script src="../kit.js"></script>
+</body>
+</html>

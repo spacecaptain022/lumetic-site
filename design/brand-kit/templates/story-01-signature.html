@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="artboard" content="1080x1920" />
+<meta name="export" content="stories/01-clarity-resolve" />
+<link rel="stylesheet" href="../kit.css" />
+<style>
+  body { --w: 1080px; --h: 1920px; }
+  /* Instagram keeps the top ~250px and bottom ~340px for its own UI: content sits between. */
+  .bar { top: 250px; }
+  .steps { position: absolute; right: 50px; top: 340px; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; z-index: 5; }
+  h1 { position: absolute; left: var(--pad); bottom: 720px; font-size: 176px; }
+  .status {
+    position: absolute; left: var(--pad); right: var(--pad); bottom: 380px; display: flex; gap: 10px; padding: 12px;
+    border-radius: 22px; background: rgb(10 10 10 / 0.55); backdrop-filter: blur(24px);
+  }
+  .status .txt { flex: 1; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; }
+  .status .txt .label { font-size: 17px; }
+  .status .txt p { font-size: 34px; font-weight: 550; letter-spacing: -0.02em; line-height: 1.2; }
+  .status .txt .go { display: flex; align-items: center; gap: 10px; font-size: 22px; opacity: 0.75; }
+  .status .go span[data-arrow] svg { width: 16px; height: 16px; }
+  .status .thumb { position: relative; width: 230px; border-radius: 14px; overflow: hidden; }
+</style>
+</head>
+<body class="ink inset">
+  <div class="frame">
+    <div class="mosaic" data-src="../assets/img/hero.jpg" data-bands="7,12,22,40,0" data-weights="1,1,1,1,2.6" data-dir="y" data-pos="0.42 0.5"></div>
+    <div class="scrim-b"></div>
+  </div>
+  <div class="bar label">
+    <img class="wordmark" src="../assets/img/wordmark.png" alt="Lumetic" />
+    <span></span>
+    <span class="mono">(   NOISE   )</span>
+  </div>
+
+  <h1 class="display">Clarity.<br />Over.<br />Noise.</h1>
+
+  <a class="status">
+    <span class="txt">
+      <span class="label soft">Studio status</span>
+      <span>
+        <p>Taking on a small number of projects each quarter.</p>
+        <span class="go label">Start a project at lumetic.io <span data-arrow style="display:inline-flex"></span></span>
+      </span>
+    </span>
+    <span class="thumb"><span class="mosaic" data-src="../assets/img/people.png" data-cols="0" data-pos="0.45 0.4"></span></span>
+  </a>
+  <script src="../kit.js"></script>
+</body>
+</html>

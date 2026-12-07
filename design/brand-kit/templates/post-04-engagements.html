@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="artboard" content="1080x1350" />
+<meta name="export" content="instagram/04-three-ways-to-work" />
+<link rel="stylesheet" href="../kit.css" />
+<style>
+  body { --w: 1080px; --h: 1350px; }
+  h1 { position: absolute; left: var(--pad); top: 168px; font-size: 176px; }
+  .lede { position: absolute; left: var(--pad); top: 528px; width: 640px; font-size: 30px; }
+  .table { position: absolute; left: var(--pad); right: var(--pad); top: 690px; }
+  .axis { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 17px; padding-left: 330px; margin-bottom: 18px; }
+  .axis span:last-child { text-align: right; }
+  .axis span:nth-child(2) { text-align: center; }
+  .row { display: grid; grid-template-columns: 330px 1fr; align-items: center; padding: 30px 0; border-top: 1.5px solid var(--line); }
+  .row:last-child { border-bottom: 1.5px solid var(--line); }
+  .row .name { font-size: 34px; font-weight: 650; letter-spacing: -0.03em; }
+  .row .time { margin-top: 10px; font-size: 18px; }
+  .track { position: relative; height: 64px; border-radius: 12px; background: var(--card);
+    background-image: linear-gradient(to right, transparent calc(50% - 0.75px), var(--line) calc(50% - 0.75px), var(--line) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 12px; background: var(--ink); }
+  .soft-fill { position: absolute; top: 0; bottom: 0; border-radius: 0 12px 12px 0;
+    background: repeating-linear-gradient(135deg, var(--ink) 0 4px, transparent 4px 11px); opacity: 0.45; }
+  .ongoing { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(to right, var(--ink) 70%, rgb(10 10 10 / 0.15)); }
+  .ongoing span { position: absolute; right: 18px; top: 50%; translate: 0 -50%; color: var(--ink); font-size: 16px; }
+  .foot { bottom: 54px; }
+</style>
+</head>
+<body class="on-paper">
+  <div class="bar label">
+    <img class="wordmark" src="../assets/img/wordmark.png" alt="Lumetic" />
+    <span class="mono">(   HOW WE WORK   )</span>
+    <span>Engagements</span>
+  </div>
+
+  <h1 class="display">Three<br />ways in.</h1>
+  <p class="lede body soft">Fixed scope, fast timelines. The longest build takes two weeks.</p>
+
+  <div class="table">
+    <div class="axis label mono soft"><span>WEEK 0</span><span>WEEK 1</span><span>WEEK 2</span></div>
+    <div class="row">
+      <div><p class="name">Launch Sprint</p><p class="time label soft">1 week</p></div>
+      <div class="track"><div class="fill" style="width:50%"></div></div>
+    </div>
+    <div class="row">
+      <div><p class="name">Full Brand Build</p><p class="time label soft">1.5 to 2 weeks</p></div>
+      <div class="track"><div class="fill" style="width:75%"></div><div class="soft-fill" style="left:75%;width:25%"></div></div>
+    </div>
+    <div class="row">
+      <div><p class="name">Studio Partnership</p><p class="time label soft">Ongoing</p></div>
+      <div class="track"><div class="ongoing"><span class="label mono">ROLLING  →</span></div></div>
+    </div>
+  </div>
+
+  <div class="foot label">
+    <span class="soft">Pick one in the brief form</span>
+    <span style="display:flex;align-items:center;gap:14px">lumetic.io <span class="chip" data-arrow></span></span>
+  </div>
+  <script src="../kit.js"></script>
+</body>
+</html>

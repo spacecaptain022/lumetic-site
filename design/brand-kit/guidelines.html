@@ -1,0 +1,366 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Lumetic Brand Guidelines</title>
+<link rel="stylesheet" href="kit.css" />
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; }
+  body { --w: 1920px; --h: auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: var(--paper); }
+  .page { position: relative; width: 1920px; height: 1080px; overflow: hidden; break-after: page; background: var(--paper); color: var(--ink); }
+  .page.ink { background: var(--ink); color: var(--paper); }
+  .page.ink .wordmark { filter: none; }
+  .page .wordmark { filter: brightness(0); }
+  .p { --pad: 96px; }
+
+  /* Running header and footer on every page */
+  .run { position: absolute; left: 96px; right: 96px; top: 64px; display: grid; grid-template-columns: 1fr auto 1fr; font-size: 17px; }
+  .run > :last-child { justify-self: end; }
+  .run .wordmark { height: 26px; }
+  .pno { position: absolute; left: 96px; right: 96px; bottom: 56px; display: flex; justify-content: space-between; font-size: 16px; }
+
+  .h { position: absolute; left: 96px; top: 168px; font-size: 120px; }
+  .intro { position: absolute; left: 96px; top: 430px; width: 600px; font-size: 26px; }
+  .col-right { position: absolute; left: 820px; right: 96px; top: 168px; bottom: 140px; }
+  .cap { font-size: 15px; margin-bottom: 14px; display: block; }
+  .rule { height: 1.5px; background: var(--line); }
+
+  /* Cover */
+  .cover .img { position: absolute; left: auto; right: 14px; top: 14px; bottom: 14px; width: 900px; border-radius: 26px; overflow: hidden; }
+  .cover h1 { position: absolute; left: 96px; bottom: 210px; font-size: 200px; }
+  .cover .sub { position: absolute; left: 96px; bottom: 120px; font-size: 18px; display: flex; gap: 40px; }
+  .cover .top { position: absolute; left: 96px; top: 80px; }
+  .cover .top .wordmark { height: 44px; filter: none; }
+
+  /* Essence */
+  .pillars { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; height: 100%; }
+  .pillar { border-radius: 22px; background: var(--card); padding: 34px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pillar.dark { background: var(--ink); color: var(--paper); }
+  .pillar h3 { font-size: 40px; }
+  .pillar p { font-size: 22px; }
+  .pillar [data-glyph] { height: 64px; }
+
+  /* Voice */
+  .voice { display: grid; grid-template-rows: repeat(3, 1fr); height: 100%; }
+  .vrow { display: grid; grid-template-columns: 300px 1fr 1fr; gap: 28px; align-items: start; padding: 26px 0; border-top: 1.5px solid var(--line); }
+  .vrow h3 { font-size: 34px; }
+  .vrow .say { font-size: 22px; line-height: 1.38; }
+  .vrow .say .label { font-size: 14px; display: block; margin-bottom: 10px; }
+  .vrow .no { opacity: 0.45; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+  /* Logo */
+  .logos { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; height: 100%; }
+  .tile { position: relative; border-radius: 22px; display: grid; place-items: center; background: var(--card); }
+  .tile.dark { background: var(--ink); color: var(--paper); }
+  .tile.dark .wordmark { filter: none; }
+  .tile .cap { position: absolute; left: 26px; top: 24px; }
+  .tile .wordmark { height: 92px; }
+  .tile [data-mark] { height: 150px; }
+  .space { position: relative; }
+  .space [data-mark] { height: 210px; }
+  .space .box { position: absolute; inset: -84px; border: 1.5px dashed var(--mauve); }
+  .space .x { position: absolute; width: 84px; height: 84px; background: rgb(213 149 175 / 0.35); display: grid; place-items: center; font-size: 15px; }
+
+  /* Misuse */
+  .donts { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 16px; height: 100%; }
+  .dont { position: relative; border-radius: 22px; background: var(--card); display: grid; place-items: center; overflow: hidden; }
+  .dont .wordmark { height: 60px; }
+  .dont .why { position: absolute; left: 22px; bottom: 20px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .dont .why i { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-style: normal; font-size: 15px; }
+
+  /* Colour */
+  .swatches { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr 0.8fr; gap: 16px; height: 560px; }
+  .sw { border-radius: 22px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .sw h3 { font-size: 40px; }
+  .sw dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: 18px; }
+  .sw dt { font-family: Instrument, sans-serif; text-transform: uppercase; letter-spacing: .03em; opacity: .6; font-size: 14px; padding-top: 3px; }
+  .ratio { margin-top: 28px; display: flex; height: 64px; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .ratio span { display: flex; align-items: center; padding: 0 18px; font-size: 15px; }
+  .contrast { margin-top: 26px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .contrast div { border-radius: 16px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 600; }
+  .contrast .label { font-size: 14px; font-weight: 500; }
+
+  /* Type */
+  .type { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 400px; }
+  .spec { border-radius: 22px; background: var(--card); padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+  .spec.dark { background: var(--ink); color: var(--paper); }
+  .spec .aa { font-size: 210px; line-height: .8; }
+  .spec .meta { display: flex; justify-content: space-between; align-items: end; }
+  .spec .meta p { font-size: 20px; }
+  .scale { margin-top: 18px; }
+  .srow { display: grid; grid-template-columns: 170px 1fr 300px; align-items: baseline; gap: 20px; padding: 12px 0; border-top: 1.5px solid var(--line); }
+  .srow .label { font-size: 14px; }
+  .srow .spec2 { font-size: 15px; text-align: right; }
+
+  /* Pixel language */
+  .glyphrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .gl { border-radius: 22px; background: var(--card); aspect-ratio: 1; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .gl [data-glyph] { height: 96px; align-self: center; }
+  .gl .label { font-size: 14px; }
+  .digits { margin-top: 16px; border-radius: 22px; background: var(--ink); color: var(--paper); padding: 34px; display: flex; justify-content: space-between; align-items: center; }
+  .digits [data-pixels] { height: 92px; }
+  .digits .label { font-size: 15px; }
+
+  /* Resolve */
+  .strip { position: relative; height: 430px; border-radius: 22px; overflow: hidden; }
+  .strip-labels { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 2fr; margin-top: 14px; font-size: 14px; }
+  .resolve-row { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .rule-card { border-radius: 18px; background: var(--card); padding: 24px 26px; }
+  .rule-card h4 { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; }
+  .rule-card p { margin-top: 10px; font-size: 18px; }
+
+  /* Social */
+  .anatomy { position: absolute; left: 96px; top: 168px; width: 560px; }
+  .anatomy img { width: 100%; border-radius: 10px; }
+  .callout { position: absolute; display: flex; align-items: center; gap: 12px; font-size: 15px; white-space: nowrap; }
+  .callout::before { content: ""; width: 90px; height: 1.5px; background: var(--mauve); }
+  .callout b { width: 26px; height: 26px; border-radius: 7px; background: var(--mauve); color: var(--ink); display: grid; place-items: center; font-weight: 600; font-family: Inter; }
+  .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .thumbs img { width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
+  .specs { margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .specs div { border-radius: 14px; background: var(--card); padding: 16px 18px; }
+  .specs p { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; margin-top: 8px; }
+  .specs .label { font-size: 13px; }
+
+  /* Close */
+  .close h1 { position: absolute; left: 96px; top: 240px; font-size: 200px; }
+  .close .cards { position: absolute; left: 96px; right: 96px; bottom: 140px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .close .cards div { border-radius: 20px; box-shadow: inset 0 0 0 1.5px var(--line-dark); padding: 26px 28px; }
+  .close .cards p { margin-top: 14px; font-size: 30px; font-weight: 550; letter-spacing: -0.02em; }
+  .close .cards .label { font-size: 15px; }
+</style>
+</head>
+<body>
+
+<!-- 01 Cover -->
+<section class="page ink cover">
+  <div class="top"><img class="wordmark" src="assets/img/wordmark.png" alt="Lumetic" /></div>
+  <div class="img mosaic" data-src="assets/img/people.png" data-bands="6,10,18,34,0" data-weights="1,1,1,1,2.4" data-dir="y" data-pos="0.45 0.4"></div>
+  <h1 class="display">Brand<br />guidelines.</h1>
+  <div class="sub label"><span class="soft">Version 1.0</span><span class="soft">November 2026</span><span>lumetic.io</span></div>
+</section>
+
+<!-- 02 Essence -->
+<section class="page">
+  <div class="run label"><img class="wordmark" src="assets/img/wordmark.png" alt="" /><span class="mono">(   01  ESSENCE   )</span><span class="soft">Brand guidelines</span></div>
+  <h2 class="h display">Clarity.<br />Over.<br />Noise.</h2>
+  <p class="intro body soft" style="top:560px">Lumetic is a branding studio blending strategy and creative craft to build identities that lead, not follow. Everything in this kit exists to make one idea visible: the clear signal that cuts through.</p>
+  <div class="col-right">
+    <div class="pillars">
+      <div class="pillar dark"><span data-glyph="spark"></span><div><h3 class="title">What we are</h3><p class="body soft" style="margin-top:14px">A branding studio and venture partner. Strategy, identity, web, motion and Web3 &amp; AI under one roof.</p></div></div>
+      <div class="pillar"><span data-glyph="brand"></span><div><h3 class="title">Who it's for</h3><p class="body soft" style="margin-top:14px">Founders and forward-thinking companies who need to show up properly, fast, and be taken seriously.</p></div></div>
+      <div class="pillar"><span data-glyph="web"></span><div><h3 class="title">What it feels like</h3><p class="body soft" style="margin-top:14px">Calm, precise and confident. Warm paper, deep ink, bold type, and the collage work bringing the colour.</p></div></div>
+    </div>
+  </div>
+  <div class="pno label soft"><span>Lumetic LLC</span><span>02</span></div>
+</section>
+
+<!-- 03 Voice -->
+<section class="page">
+  <div class="run label"><img class="wordmark" src="assets/img/wordmark.png" alt="" /><span class="mono">(   02  VOICE   )</span><span class="soft">Brand guidelines</span></div>
+  <h2 class="h display">How we<br />sound.</h2>
+  <p class="intro body soft">We write the way the work looks: few words, each one doing a job. If a sentence could appear on any agency's site, cut it.</p>
+  <div class="col-right">
+    <div class="voice">
+      <div class="vrow"><h3 class="title">Clear before clever</h3>
+        <p class="say"><span class="label soft">Say</span>Your brand identity, one-pager and site. Live in one week.</p>
+        <p class="say"><span class="label soft">Not</span><span class="no">We craft holistic, next-gen brand journeys that revolutionise your narrative.</span></p></div>
+      <div class="vrow"><h3 class="title">Short and certain</h3>
+        <p class="say"><span class="label soft">Say</span>We reply within one business day.</p>
+        <p class="say"><span class="label soft">Not</span><span class="no">We'll do our best to try and get back to you as soon as we possibly can!</span></p></div>
+      <div class="vrow" style="border-bottom:1.5px solid var(--line)"><h3 class="title">Show, don't claim</h3>
+        <p class="say"><span class="label soft">Say</span>30+ brand systems delivered. Every one built for one brand.</p>
+        <p class="say"><span class="label soft">Not</span><span class="no">The world's most innovative, award-worthy creative powerhouse.</span></p></div>
+    </div>
+  </div>
+  <div class="pno label soft"><span>Words to use: clear, built, launch, system, craft · Words to avoid: synergy, disrupt, journey, revolutionary</span><span>03</span></div>
+</section>
+
+<!-- 04 Logo -->
+<section class="page">
+  <div class="run label"><img class="wordmark" src="assets/img/wordmark.png" alt="" /><span class="mono">(   03  LOGO   )</span><span class="soft">Brand guidelines</span></div>
+  <h2 class="h display">The<br />mark.</h2>
+  <p class="intro body soft">The wordmark leads. The mark, a pixel L and a single square, stands alone where space is tight: avatars, favicons, stamps. Always ink or paper, never anything else.</p>
+  <div class="label soft" style="position:absolute;left:96px;top:700px;font-size:16px;line-height:1.9">
+    Minimum sizes<br /><span style="color:var(--ink);opacity:1">Wordmark: 96px / 24mm wide</span><br /><span style="color:var(--ink)">Mark: 20px / 6mm tall</span><br /><br />Clear space<br /><span style="color:var(--ink)">x = the mark's small square, on every side</span>
+  </div>
+  <div class="col-right">
+    <div class="logos">
+      <div class="tile dark"><span class="cap label soft">Primary · on ink</span><img class="wordmark" src="assets/img/wordmark.png" alt="" /></div>
+      <div class="tile" style="grid-row: span 2"><span class="cap label soft">Clear space</span>
+        <div class="space"><span data-mark></span><span class="box"></span>
+          <span class="x label" style="left:-84px;top:-84px">x</span><span class="x label" style="right:-84px;bottom:-84px">x</span></div>
+      </div>
+      <div class="tile" style="background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line)"><span class="cap label soft">Primary · on paper</span><img class="wordmark" src="assets/img/wordmark.png" alt="" /></div>
+    </div>
+  </div>
+  <div class="pno label soft"><span>Files: assets/img/wordmark.png · avatars/ · src/components/ui/Mark.tsx (vector)</span><span>04</span></div>
+</section>
+
+<!-- 05 Misuse -->
+<section class="page">
+  <div class="run label"><img class="wordmark" src="assets/img/wordmark.png" alt="" /><span class="mono">(   03  LOGO   )</span><span class="soft">Brand guidelines</span></div>
+  <h2 class="h display">Keep it<br />clean.</h2>
+  <p class="intro body soft">The logo only works if it looks the same everywhere. These are the six ways it usually goes wrong.</p>
+  <div class="col-right">
+    <div class="donts">
+      <div class="dont"><img class="wordmark" src="assets/img/wordmark.png" alt="" style="transform:scaleX(1.5)" /><span class="why label"><i>✕</i>Don't stretch</span></div>
+      <div class="dont"><img class="wordmark" src="assets/img/wordmark.png" alt="" style="transform:rotate(-12deg)" /><span class="why label"><i>✕</i>Don't rotate</span></div>
+      <div class="dont"><img class="wordmark" src="assets/img/wordmark.png" alt="" style="filter:brightness(0) drop-shadow(6px 8px 6px rgb(0 0 0 / .45))" /><span class="why label"><i>✕</i>No effects or shadows</span></div>
+      <div class="dont" style="background:linear-gradient(120deg,#7a5cff,#ff6a9e)"><img class="wordmark" src="assets/img/wordmark.png" alt="" style="filter:none" /><span class="why label" style="color:#fff"><i>✕</i>No gradients behind it</span></div>
+      <div class="dont" style="background:var(--mauve)"><img class="wordmark" src="assets/img/wordmark.png" alt="" style="filter:none" /><span class="why label"><i>✕</i>No paper on mauve (2.2:1)</span></div>
+      <div class="dont"><div class="mosaic" data-src="assets/img/hero.jpg" data-cols="0"></div><img class="wordmark" src="assets/img/wordmark.png" alt="" style="filter:none;position:relative" /><span class="why label" style="color:#fff;z-index:1"><i>✕</i>No busy image without a scrim</span></div>
+    </div>
+  </div>
+  <div class="pno label soft"><span>When in doubt: ink on paper, paper on ink</span><span>05</span></div>
+</section>
+
+<!-- 06 Colour -->
+<section class="page">
+  <div class="run label"><img class="wordmark" src="assets/img/wordmark.png" alt="" /><span class="mono">(   04  COLOUR   )</span><span class="soft">Brand guidelines</span></div>
+  <h2 class="h display">Ink,<br />paper,<br />one accent.</h2>
+  <p class="intro body soft" style="top:560px">A quiet palette so the work can be loud. Mauve is a highlighter: one moment per layout, never a background for paper text.</p>
+  <div class="col-right">
+    <div class="swatches">
+      <div class="sw" style="background:var(--ink);color:var(--paper)"><span class="label soft">Primary</span><div><h3 class="title">Ink</h3><dl style="margin-top:18px"><dt>Hex</dt><dd>#0A0A0A</dd><dt>RGB</dt><dd>10 10 10</dd><dt>CMYK</dt><dd>0 0 0 96</dd></dl></div></div>
+      <div class="sw" style="background:var(--paper)"><span class="label soft">Primary</span><div><h3 class="title">Paper</h3><dl style="margin-top:18px"><dt>Hex</dt><dd>#F5F4F0</dd><dt>RGB</dt><dd>245 244 240</dd><dt>CMYK</dt><dd>0 0 2 4</dd></dl></div></div>
+      <div class="sw" style="background:var(--card)"><span class="label soft">Surface</span><div><h3 class="title">Card</h3><dl style="margin-top:18px"><dt>Hex</dt><dd>#EAE8E3</dd><dt>RGB</dt><dd>234 232 227</dd><dt>CMYK</dt><dd>0 1 3 8</dd></dl></div></div>
+      <div class="sw" style="background:var(--mauve)"><span class="label soft">Accent</span><div><h3 class="title">Mauve</h3><dl style="margin-top:18px"><dt>Hex</dt><dd>#D595AF</dd><dt>RGB</dt><dd>213 149 175</dd><dt>CMYK</dt><dd>0 30 18 16</dd></dl></div></div>
+    </div>
+    <div class="ratio label">
+      <span style="flex:52;background:var(--paper)">Paper 52%</span>
+      <span style="flex:30;background:var(--ink);color:var(--paper)">Ink 30%</span>
+      <span style="flex:14;background:var(--card)">Card 14%</span>
+      <span style="flex:4;background:var(--mauve);padding:0;justify-content:center">4%</span>
+    </div>
+    <div class="contrast">
+      <div style="background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)">Aa <span class="label">18.0 : 1 · AAA</span></div>
+      <div style="background:var(--card);color:var(--ink)">Aa <span class="label">16.2 : 1 · AAA</span></div>
+      <div style="background:var(--mauve);color:var(--ink)">Aa <span class="label">8.2 : 1 · AAA</span></div>
+      <div style="background:var(--mauve);color:var(--paper)">Aa <span class="label">2.2 : 1 · Avoid</span></div>
+    </div>
+  </div>
+  <div class="pno label soft"><span>Colour in imagery comes from the collage work, not from extra brand colours</span><span>06</span></div>
+</section>
+
+<!-- 07 Type -->
+<section class="page">
+  <div class="run label"><img class="wordmark" src="assets/img/wordmark.png" alt="" /><span class="mono">(   05  TYPE   )</span><span class="soft">Brand guidelines</span></div>
+  <h2 class="h display">Two<br />families.</h2>
+  <p class="intro body soft">Inter does the talking: bold, tight and big. Instrument Sans does the labelling: small, uppercase, set inside brackets. Both are free Google Fonts.</p>
+  <div class="col-right">
+    <div class="type">
+      <div class="spec dark"><span class="label soft">Display &amp; body</span><span class="aa display">Aa</span><div class="meta"><p class="title">Inter</p><span class="label soft">Bold 700 · Semibold 600 · Regular 450</span></div></div>
+      <div class="spec"><span class="label soft">Labels</span><span class="aa" style="font-family:Instrument;font-weight:500;letter-spacing:-.02em">Aa</span><div class="meta"><p class="title" style="font-family:Instrument">Instrument Sans</p><span class="label soft mono">(   MEDIUM 500 · UPPERCASE   )</span></div></div>
+    </div>
+    <div class="scale">
+      <div class="srow"><span class="label soft">Display</span><span class="display" style="font-size:54px">Clarity. Over. Noise.</span><span class="spec2 label soft">Inter 700 · 0.88 · −4.5%</span></div>
+      <div class="srow"><span class="label soft">Headline</span><span class="headline" style="font-size:42px">Brief us in two minutes.</span><span class="spec2 label soft">Inter 650 · 0.96 · −3.5%</span></div>
+      <div class="srow"><span class="label soft">Title</span><span class="title" style="font-size:28px">Full Brand Build</span><span class="spec2 label soft">Inter 600 · 1.08 · −2.5%</span></div>
+      <div class="srow"><span class="label soft">Body</span><span class="body" style="font-size:20px">Strategy through execution, in one and a half to two weeks.</span><span class="spec2 label soft">Inter 450 · 1.38 · −1%</span></div>
+      <div class="srow" style="border-bottom:1.5px solid var(--line)"><span class="label soft">Label</span><span class="label mono" style="font-size:17px">(   001   )   BRANDING STUDIO</span><span class="spec2 label soft">Instrument 500 · caps · +3%</span></div>
+    </div>
+  </div>
+  <div class="pno label soft"><span>Display sizes on a 1080 post: 150–200px. Never below 40px for headlines.</span><span>07</span></div>
+</section>
+
+<!-- 08 Pixel language -->
+<section class="page">
+  <div class="run label"><img class="wordmark" src="assets/img/wordmark.png" alt="" /><span class="mono">(   06  PIXEL LANGUAGE   )</span><span class="soft">Brand guidelines</span></div>
+  <h2 class="h display">Built from<br />squares.</h2>
+  <p class="intro body soft">The mark is drawn on a grid of squares. So are the practice glyphs and our numerals. Use them for practices, stats and progress, never as decoration for its own sake.</p>
+  <div class="col-right">
+    <div class="glyphrow">
+      <div class="gl"><span class="label soft mono">( 001 )</span><span data-glyph="brand"></span><span class="label">Brand</span></div>
+      <div class="gl"><span class="label soft mono">( 002 )</span><span data-glyph="web"></span><span class="label">Web</span></div>
+      <div class="gl"><span class="label soft mono">( 003 )</span><span data-glyph="motion"></span><span class="label">Motion</span></div>
+      <div class="gl"><span class="label soft mono">( 004 )</span><span data-glyph="web3"></span><span class="label">Web3 &amp; AI</span></div>
+      <div class="gl" style="background:var(--ink);color:var(--paper)"><span class="label soft mono">( ✶ )</span><span data-glyph="spark"></span><span class="label">Spark</span></div>
+    </div>
+    <div class="digits"><span data-pixels="0123456789"></span><span class="label soft" style="text-align:right">Pixel numerals<br />5 × 7 grid</span></div>
+    <div class="resolve-row">
+      <div class="rule-card"><h4>One grid</h4><p class="body soft">5 × 5 for glyphs, 5 × 7 for numerals. Squares with a 12% gap.</p></div>
+      <div class="rule-card"><h4>One colour</h4><p class="body soft">Ink or paper. Mauve may fill a single cell or symbol, like the + in 30+.</p></div>
+      <div class="rule-card"><h4>Big or not at all</h4><p class="body soft">Glyphs read at 40px and up. Below that, use words.</p></div>
+    </div>
+  </div>
+  <div class="pno label soft"><span>Drawn by kit.js · data-glyph="brand" · data-pixels="30+"</span><span>08</span></div>
+</section>
+
+<!-- 09 Resolve -->
+<section class="page">
+  <div class="run label"><img class="wordmark" src="assets/img/wordmark.png" alt="" /><span class="mono">(   07  THE RESOLVE   )</span><span class="soft">Brand guidelines</span></div>
+  <h2 class="h display">Noise,<br />then<br />clarity.</h2>
+  <p class="intro body soft" style="top:560px">Our signature image treatment. On the site, images come into focus from a coarse mosaic. In stills, we show that same journey in one frame.</p>
+  <div class="col-right">
+    <div class="strip mosaic" data-src="assets/img/new-york.png" data-bands="8,14,26,48,0" data-weights="1,1,1,1,2" data-pos="0.5 0.55"></div>
+    <div class="strip-labels label soft mono"><span>( 08 )</span><span>( 14 )</span><span>( 26 )</span><span>( 48 )</span><span>( SHARP )</span></div>
+    <div class="resolve-row">
+      <div class="rule-card"><h4>Bands</h4><p class="body soft">Coarse to sharp, along one axis. The sharp band is always the widest.</p></div>
+      <div class="rule-card"><h4>Focus window</h4><p class="body soft">One sharp window pulled out of a mosaic, snapped to its grid. Frame it in paper.</p></div>
+      <div class="rule-card"><h4>Always resolve</h4><p class="body soft">Never post an image that is all noise. Something must be clear.</p></div>
+    </div>
+  </div>
+  <div class="pno label soft"><span>data-bands="8,14,26,48,0" · data-focus="x,y,w,h"</span><span>09</span></div>
+</section>
+
+<!-- 10 Social -->
+<section class="page">
+  <div class="run label"><img class="wordmark" src="assets/img/wordmark.png" alt="" /><span class="mono">(   08  SOCIAL   )</span><span class="soft">Brand guidelines</span></div>
+  <div class="anatomy">
+    <img src="export/instagram/04-three-ways-to-work.png" alt="" />
+    <span class="callout label" style="left:100%;top:3.4%"><b>1</b>System bar: wordmark, ( tag ), context</span>
+    <span class="callout label" style="left:100%;top:22%"><b>2</b>One display headline, two lines max</span>
+    <span class="callout label" style="left:100%;top:40%"><b>3</b>One supporting line</span>
+    <span class="callout label" style="left:100%;top:64%"><b>4</b>The idea, shown as an object</span>
+    <span class="callout label" style="left:100%;top:94%"><b>5</b>Foot: next step and lumetic.io</span>
+  </div>
+  <div class="col-right" style="left:1180px">
+    <span class="cap label soft">The set · 4:5 posts</span>
+    <div class="thumbs">
+      <img src="export/instagram/01-clarity-over-noise.png" alt="" />
+      <img src="export/instagram/02-practices-carousel/slide-1-cover.png" alt="" />
+      <img src="export/instagram/03-launch-sprint-one-week.png" alt="" />
+      <img src="export/instagram/05-two-minute-brief.png" alt="" />
+      <img src="export/instagram/06-thirty-brand-systems.png" alt="" />
+      <img src="export/instagram/07-lead-not-follow.png" alt="" />
+      <img src="export/instagram/08-noise-vs-clarity.png" alt="" />
+      <img src="export/instagram/09-faq-how-long.png" alt="" />
+      <img src="export/instagram/02-practices-carousel/slide-2.png" alt="" />
+      <img src="export/instagram/02-practices-carousel/slide-6-cta.png" alt="" />
+    </div>
+    <div class="specs">
+      <div><span class="label soft">Post</span><p>1080 × 1350</p></div>
+      <div><span class="label soft">Story</span><p>1080 × 1920</p></div>
+      <div><span class="label soft">X header</span><p>1500 × 500</p></div>
+      <div><span class="label soft">LinkedIn</span><p>1584 × 396</p></div>
+    </div>
+  </div>
+  <div class="pno label soft"><span>Stories keep the top 250px and bottom 340px clear for platform UI</span><span>10</span></div>
+</section>
+
+<!-- 11 Close -->
+<section class="page ink close">
+  <div class="run label"><img class="wordmark" src="assets/img/wordmark.png" alt="" /><span class="mono">(   END   )</span><span class="soft">Brand guidelines</span></div>
+  <h1 class="display">Questions?<br />Ask us.</h1>
+  <div class="cards">
+    <div><span class="label soft">Email</span><p>hello@lumetic.io</p></div>
+    <div><span class="label soft">Web</span><p>lumetic.io</p></div>
+    <div><span class="label soft">X</span><p>@LumeticStudio</p></div>
+  </div>
+  <div class="pno label soft"><span>© 2026 Lumetic LLC</span><span>11</span></div>
+</section>
+
+<script>
+  // ?p=3 shows only page 3, for PNG export.
+  const p = Number(new URLSearchParams(location.search).get("p"));
+  if (p) {
+    document.querySelectorAll(".page").forEach((el, i) => { if (i + 1 !== p) el.remove(); });
+    document.body.style.height = "1080px";
+    document.documentElement.style.overflow = document.body.style.overflow = "hidden";
+  }
+</script>
+<script src="kit.js"></script>
+</body>
+</html>

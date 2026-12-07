@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="artboard" content="1080x1350" />
+<meta name="export" content="instagram/09-faq-how-long" />
+<link rel="stylesheet" href="../kit.css" />
+<style>
+  body { --w: 1080px; --h: 1350px; }
+  h1 { position: absolute; left: var(--pad); top: 168px; font-size: 150px; }
+  .list { position: absolute; left: var(--pad); right: var(--pad); top: 520px; }
+  .item { border-top: 1.5px solid var(--line); padding: 32px 0; }
+  .item:last-child { border-bottom: 1.5px solid var(--line); }
+  .q { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 38px; font-weight: 600; letter-spacing: -0.025em; }
+  .q .n { font-size: 17px; width: 90px; flex: none; }
+  .q .t { flex: 1; }
+  .q .chip { width: 52px; height: 52px; background: var(--card); color: var(--ink); }
+  .open { background: var(--card); border-radius: 22px; border: 0; padding: 32px 30px; margin: 10px -30px; }
+  .open .q .chip { background: var(--ink); color: var(--paper); }
+  .open + .item { border-top: 0; }
+  .a { margin: 22px 0 0 90px; font-size: 30px; max-width: 700px; }
+  .a strong { font-weight: 650; }
+  .dim .q .t { opacity: 0.5; }
+  .foot { bottom: 54px; }
+</style>
+</head>
+<body class="on-paper">
+  <div class="bar label">
+    <img class="wordmark" src="../assets/img/wordmark.png" alt="Lumetic" />
+    <span class="mono">(   FAQ   )</span>
+    <span>Asked a lot</span>
+  </div>
+
+  <h1 class="display">Good<br />question.</h1>
+
+  <div class="list">
+    <div class="item dim"><div class="q"><span class="n label mono soft">( 01 )</span><span class="t">What does Lumetic do?</span><span class="chip" data-arrow="plus"></span></div></div>
+    <div class="item open">
+      <div class="q"><span class="n label mono soft">( 02 )</span><span class="t">How long does a project take?</span><span class="chip" data-arrow="minus"></span></div>
+      <p class="a body">A <strong>Launch Sprint</strong> runs one week. A <strong>Full Brand Build</strong> runs one and a half to two weeks. Studio Partnerships are ongoing.</p>
+    </div>
+    <div class="item dim"><div class="q"><span class="n label mono soft">( 03 )</span><span class="t">Where is Lumetic based?</span><span class="chip" data-arrow="plus"></span></div></div>
+    <div class="item dim"><div class="q"><span class="n label mono soft">( 04 )</span><span class="t">How do I get started?</span><span class="chip" data-arrow="plus"></span></div></div>
+  </div>
+
+  <div class="foot label">
+    <span class="soft">More answers at lumetic.io</span>
+    <span style="display:flex;align-items:center;gap:14px">Ask us <span class="chip" data-arrow></span></span>
+  </div>
+  <script src="../kit.js"></script>
+</body>
+</html>

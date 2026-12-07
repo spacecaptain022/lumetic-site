@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="artboard" content="1080x1350" />
+<meta name="export" content="instagram/03-launch-sprint-one-week" />
+<link rel="stylesheet" href="../kit.css" />
+<style>
+  body { --w: 1080px; --h: 1350px; }
+  .kicker { position: absolute; left: var(--pad); top: 170px; font-size: 20px; display: flex; align-items: center; gap: 14px; }
+  h1 { position: absolute; left: var(--pad); top: 222px; font-size: 200px; }
+  .lede { position: absolute; left: var(--pad); top: 452px; width: 700px; font-size: 31px; }
+  /* Seven days as columns of squares that build up to launch. */
+  .week { position: absolute; left: var(--pad); right: var(--pad); bottom: 160px; height: 520px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; align-items: end; }
+  .day { display: flex; flex-direction: column; gap: 12px; }
+  .stack { display: flex; flex-direction: column-reverse; gap: 8px; }
+  .stack i { height: 44px; border-radius: 7px; background: var(--paper); }
+  .stack i.dim { background: rgb(245 244 240 / 0.16); }
+  .day.launch .stack i { background: var(--mauve); }
+  .day .d { font-size: 16px; }
+  .day .w { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; height: 46px; line-height: 1.15; }
+  .foot { bottom: 54px; }
+</style>
+</head>
+<body class="ink">
+  <div class="bar label">
+    <img class="wordmark" src="../assets/img/wordmark.png" alt="Lumetic" />
+    <span class="mono">(   ENGAGEMENT 01   )</span>
+    <span>Launch Sprint</span>
+  </div>
+
+  <p class="kicker label"><span class="dot"></span>For founders who need to move now</p>
+  <h1 class="display">One week.</h1>
+  <p class="lede body soft">Brand identity, a one-pager and a launch-ready web presence. Everything you need to show up properly from day one.</p>
+
+  <div class="week" id="week"></div>
+
+  <div class="foot label">
+    <span class="soft">Brief on Monday. Live by Sunday.</span>
+    <span style="display:flex;align-items:center;gap:14px">lumetic.io <span class="chip paper" data-arrow></span></span>
+  </div>
+
+  <script>
+    const DAYS = [
+      ["Day 1", "Brief &amp; strategy", 2],
+      ["Day 2", "Direction", 3],
+      ["Day 3", "Identity", 4],
+      ["Day 4", "Identity", 5],
+      ["Day 5", "One-pager", 6],
+      ["Day 6", "Web build", 7],
+      ["Day 7", "Launch", 8],
+    ];
+    document.getElementById("week").innerHTML = DAYS.map(([d, w, n], i) => {
+      const squares = Array.from({ length: 8 }, (_, k) => `<i class="${k < n ? "" : "dim"}"></i>`).join("");
+      return `<div class="day ${i === 6 ? "launch" : ""}"><div class="stack">${squares}</div><span class="d label soft">${d}</span><span class="w">${w}</span></div>`;
+    }).join("");
+  </script>
+  <script src="../kit.js"></script>
+</body>
+</html>

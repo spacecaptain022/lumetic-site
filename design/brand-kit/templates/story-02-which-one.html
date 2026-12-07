@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="artboard" content="1080x1920" />
+<meta name="export" content="stories/02-which-one-are-you" />
+<link rel="stylesheet" href="../kit.css" />
+<style>
+  body { --w: 1080px; --h: 1920px; }
+  .bar { top: 250px; }
+  h1 { position: absolute; left: var(--pad); top: 360px; font-size: 168px; }
+  .lede { position: absolute; left: var(--pad); top: 720px; width: 800px; font-size: 34px; }
+  .opts { position: absolute; left: var(--pad); right: var(--pad); top: 860px; display: flex; flex-direction: column; gap: 18px; }
+  .opt { border-radius: 26px; background: rgb(245 244 240 / 0.08); padding: 36px 38px; display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 10px 24px; }
+  .opt.pick { background: var(--paper); color: var(--ink); }
+  .opt .n { height: 86px; }
+  .opt .t { font-size: 52px; font-weight: 650; letter-spacing: -0.03em; }
+  .opt .s { font-size: 27px; margin-top: 8px; letter-spacing: -0.01em; }
+  .opt .time { font-size: 20px; text-align: right; }
+  .opt .bar2 { grid-column: 2 / 4; height: 10px; border-radius: 5px; background: rgb(245 244 240 / 0.14); position: relative; margin-top: 8px; }
+  .opt.pick .bar2 { background: var(--card); }
+  .opt .bar2 i { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: currentColor; }
+  .reply { position: absolute; left: var(--pad); right: var(--pad); bottom: 320px; display: flex; justify-content: space-between; align-items: center; font-size: 20px; }
+</style>
+</head>
+<body class="ink">
+  <div class="bar label">
+    <img class="wordmark" src="../assets/img/wordmark.png" alt="Lumetic" />
+    <span></span>
+    <span class="mono">(   QUICK POLL   )</span>
+  </div>
+
+  <h1 class="display">Which one<br />are you?</h1>
+  <p class="lede body soft">Three ways to work with Lumetic. Reply with a number and we'll tell you where to start.</p>
+
+  <div class="opts">
+    <div class="opt"><span class="n" data-pixels="1"></span><div><p class="t">Launch Sprint</p><p class="s body soft">Show up properly, now.</p></div><span class="time label soft">1 week</span><span class="bar2"><i style="width:50%"></i></span></div>
+    <div class="opt pick"><span class="n" data-pixels="2"></span><div><p class="t">Full Brand Build</p><p class="s body soft">Strategy through a standout site.</p></div><span class="time label soft">1.5 to 2 weeks</span><span class="bar2"><i style="width:100%"></i></span></div>
+    <div class="opt"><span class="n" data-pixels="3"></span><div><p class="t">Studio Partnership</p><p class="s body soft">Your embedded creative team.</p></div><span class="time label soft">Ongoing</span><span class="bar2"><i style="width:100%;opacity:.35"></i></span></div>
+  </div>
+
+  <div class="reply label">
+    <span class="soft">Reply 1, 2 or 3</span>
+    <span style="display:flex;align-items:center;gap:14px">lumetic.io <span class="chip paper" data-arrow></span></span>
+  </div>
+  <script src="../kit.js"></script>
+</body>
+</html>

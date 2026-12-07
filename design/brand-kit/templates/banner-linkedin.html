@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="artboard" content="1584x396" />
+<meta name="export" content="banners/linkedin-banner-1584x396" />
+<link rel="stylesheet" href="../kit.css" />
+<style>
+  body { --w: 1584px; --h: 396px; }
+  /* LinkedIn's profile photo covers the left ~420px on desktop: keep it quiet there. */
+  .img { position: absolute; left: 0; top: 0; bottom: 0; width: 560px; }
+  .fade { position: absolute; left: 380px; top: 0; bottom: 0; width: 200px; background: linear-gradient(to right, rgb(245 244 240 / 0), var(--paper)); }
+  .txt { position: absolute; left: 640px; top: 66px; }
+  .txt h1 { font-size: 84px; }
+  .txt p { margin-top: 20px; font-size: 24px; }
+  .side { position: absolute; right: 64px; top: 66px; bottom: 66px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+  .glyphs { display: flex; gap: 16px; }
+  .glyphs span { height: 44px; }
+  .side .label { font-size: 17px; }
+</style>
+</head>
+<body class="on-paper">
+  <div class="img mosaic" data-src="../assets/img/people.png" data-bands="6,10,18,0" data-weights="1,1,1,1.3" data-pos="0.5 0.42"></div>
+  <div class="fade"></div>
+  <div class="txt">
+    <span class="label mono soft">(   LUMETIC   )</span>
+    <h1 class="display" style="margin-top:20px">Clarity. Over. Noise.</h1>
+    <p class="body soft">Brand systems, web, motion and Web3 &amp; AI for forward-thinking companies.</p>
+  </div>
+  <div class="side">
+    <span class="label">lumetic.io</span>
+    <div class="glyphs"><span data-glyph="brand"></span><span data-glyph="web"></span><span data-glyph="motion"></span><span data-glyph="web3"></span></div>
+  </div>
+  <script src="../kit.js"></script>
+</body>
+</html>

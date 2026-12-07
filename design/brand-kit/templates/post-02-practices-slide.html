@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="artboard" content="1080x1350" />
+<meta name="export" content="instagram/02-practices-carousel/slide-{v}" />
+<meta name="variants" content="2,3,4,5" />
+<link rel="stylesheet" href="../kit.css" />
+<style>
+  body { --w: 1080px; --h: 1350px; }
+  .media { position: absolute; left: 14px; right: 14px; top: 14px; height: 720px; border-radius: var(--radius); overflow: hidden; background: var(--ink); }
+  .media .bar { top: 42px; left: 50px; right: 50px; color: var(--paper); }
+  .steps { position: absolute; right: 50px; bottom: 30px; color: var(--paper); font-size: 16px; padding: 9px 12px 8px; border-radius: 8px; background: rgb(10 10 10 / 0.5); backdrop-filter: blur(12px); }
+  .badge {
+    position: absolute; left: var(--pad); top: 652px; width: 150px; height: 150px; border-radius: 26px;
+    background: var(--paper); display: grid; place-items: center; box-shadow: 0 0 0 14px var(--paper);
+  }
+  .badge [data-glyph] { height: 96px; }
+  .num { position: absolute; right: var(--pad); top: 770px; font-size: 20px; }
+  h2 { position: absolute; left: var(--pad); right: var(--pad); top: 838px; font-size: 92px; }
+  .copy { position: absolute; left: var(--pad); width: 780px; top: 1040px; font-size: 29px; }
+  .tags { position: absolute; left: var(--pad); right: var(--pad); top: 1162px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .foot { bottom: 50px; }
+  .tags .tag { font-size: 17px; }
+</style>
+</head>
+<body class="on-paper">
+  <div class="media">
+    <div class="mosaic" id="img" data-bands="9,16,28,52,0" data-weights="1,1,1,1,2.2"></div>
+    <div class="scrim-t"></div>
+    <div class="bar label">
+      <img class="wordmark" src="../assets/img/wordmark.png" alt="Lumetic" style="filter:none" />
+      <span class="mono" id="kicker"></span>
+      <span>Practice</span>
+    </div>
+    <div class="steps label mono">NOISE  →  CLARITY</div>
+  </div>
+
+  <div class="badge"><span id="glyph"></span></div>
+  <span class="num label mono soft" id="num"></span>
+  <h2 class="headline" id="title"></h2>
+  <p class="copy body soft" id="copy"></p>
+  <div class="tags" id="tags"></div>
+
+  <div class="foot label">
+    <span class="pager" id="pager"></span>
+    <span>lumetic.io</span>
+  </div>
+
+  <script>
+    const SERVICES = {
+      2: { n: "001", glyph: "brand", img: "brand-identity.png", pos: "0.5 0.4", title: "Brand Identity<br>&amp; Strategy",
+        copy: "Memorable identities built to last. Strategy, naming and systems that stay clear everywhere you show up.",
+        tags: ["Positioning", "Naming", "Visual identity", "Brand guidelines"] },
+      3: { n: "002", glyph: "web", img: "web-design-digital-v2.png", pos: "0.5 0.4", title: "Web Design<br>&amp; Digital Presence",
+        copy: "Intuitive sites with UX, performance and craft. Fast, confident and built to turn visitors into believers.",
+        tags: ["UX & UI", "Web design", "Development", "Performance"] },
+      4: { n: "003", glyph: "motion", img: "motion-visual-v2.png", pos: "0.5 0.35", title: "Motion &amp;<br>Visual Content",
+        copy: "Visuals, animation and content that bring your brand to life. Intentional motion on every channel.",
+        tags: ["Animation", "Launch films", "Social content", "Art direction"] },
+      5: { n: "004", glyph: "web3", img: "web3-ai-dev.png", pos: "0.5 0.4", title: "Web3, AI<br>&amp; Dev Services",
+        copy: "Web3, AI and contracts: integration, deployment and setup. Tools that fit how you already work.",
+        tags: ["Smart contracts", "AI tools", "Integration", "Deployment"] },
+    };
+    const v = Number(new URLSearchParams(location.search).get("v") || 2);
+    const s = SERVICES[v];
+    const img = document.getElementById("img");
+    img.dataset.src = `../assets/img/${s.img}`;
+    img.dataset.pos = s.pos;
+    document.getElementById("glyph").dataset.glyph = s.glyph;
+    document.getElementById("kicker").textContent = `(   ${s.n} / 004   )`;
+    document.getElementById("num").textContent = `(   ${s.n}   )`;
+    document.getElementById("title").innerHTML = s.title;
+    document.getElementById("copy").textContent = s.copy;
+    document.getElementById("tags").innerHTML = s.tags.map((t) => `<span class="tag label">${t}</span>`).join("");
+    document.getElementById("pager").innerHTML = [1, 2, 3, 4, 5, 6].map((i) => `<i class="${i === v ? "on" : ""}"></i>`).join("");
+  </script>
+  <script src="../kit.js"></script>
+</body>
+</html>

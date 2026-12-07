@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="artboard" content="1080x1350" />
+<meta name="export" content="instagram/05-two-minute-brief" />
+<link rel="stylesheet" href="../kit.css" />
+<style>
+  body { --w: 1080px; --h: 1350px; }
+  .bg { position: absolute; inset: 14px; border-radius: var(--radius); overflow: hidden; }
+  .bg .tint { position: absolute; inset: 0; background: rgb(10 10 10 / 0.45); }
+  h1 { position: absolute; left: var(--pad); top: 160px; font-size: 128px; color: var(--paper); }
+  /* The site's contact form, as an object. */
+  .form {
+    position: absolute; left: 92px; right: 92px; top: 470px; border-radius: 26px; background: var(--paper); color: var(--ink);
+    padding: 36px 38px 38px; box-shadow: 0 40px 80px rgb(10 10 10 / 0.35);
+  }
+  .form .head { display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
+  .q { margin-top: 30px; font-size: 17px; }
+  .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips span { display: inline-flex; align-items: center; gap: 9px; padding: 13px 18px; border-radius: 999px; font-size: 21px; font-weight: 500; letter-spacing: -0.01em; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .chips span.on { background: var(--ink); color: var(--paper); box-shadow: none; }
+  .chips span.on svg { width: 14px; height: 14px; }
+  .field { margin-top: 14px; border-radius: 14px; background: var(--card); padding: 22px 24px; font-size: 26px; line-height: 1.35; letter-spacing: -0.015em; font-weight: 500; }
+  .caret { display: inline-block; width: 3px; height: 30px; background: var(--ink); vertical-align: -5px; margin-left: 2px; }
+  .send { margin-top: 26px; display: flex; align-items: center; justify-content: space-between; }
+  .send .btn { display: inline-flex; align-items: center; gap: 16px; padding: 10px 10px 10px 26px; border-radius: 14px; background: var(--ink); color: var(--paper); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .send .btn .chip { width: 50px; height: 50px; }
+  .send .note { font-size: 16px; }
+  .foot { color: var(--paper); bottom: 54px; }
+</style>
+</head>
+<body class="ink">
+  <div class="bg">
+    <div class="mosaic" data-src="../assets/img/terrace.png" data-cols="24" data-pos="0.5 0.3"></div>
+    <div class="tint"></div>
+  </div>
+  <div class="bar label" style="color:var(--paper)">
+    <img class="wordmark" src="../assets/img/wordmark.png" alt="Lumetic" />
+    <span class="mono">(   START A PROJECT   )</span>
+    <span>2 min</span>
+  </div>
+
+  <h1 class="headline">Brief us in<br />two minutes.</h1>
+
+  <div class="form">
+    <div class="head label"><span class="mono soft">(   NEW BRIEF   )</span><span class="soft">Step 1 of 1</span></div>
+    <p class="q label soft">What do you need?</p>
+    <div class="chips">
+      <span class="on"><span data-arrow="check" style="display:inline-flex"></span>Brand identity</span>
+      <span class="on"><span data-arrow="check" style="display:inline-flex"></span>Website</span>
+      <span>Motion</span>
+      <span>Web3 &amp; AI</span>
+    </div>
+    <p class="q label soft">Engagement</p>
+    <div class="chips">
+      <span>Launch Sprint</span>
+      <span class="on"><span data-arrow="check" style="display:inline-flex"></span>Full Brand Build</span>
+      <span>Partnership</span>
+    </div>
+    <p class="q label soft">Tell us about it</p>
+    <div class="field">We launch next month and the brand doesn't look the part yet.<span class="caret"></span></div>
+    <div class="send">
+      <span class="note label soft">Reply within one business day</span>
+      <span class="btn">Send brief <span class="chip paper" data-arrow></span></span>
+    </div>
+  </div>
+
+  <div class="foot label">
+    <span>lumetic.io/#contact</span>
+    <span>hello@lumetic.io</span>
+  </div>
+  <script src="../kit.js"></script>
+</body>
+</html>
